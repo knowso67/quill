@@ -323,8 +323,8 @@ name = "quill-cli"
 path = "src/cli_shim.rs"
 
 [profile.release]
-lto = "thin"
-codegen-units = 1
+lto = "off"
+codegen-units = 4
 strip = "debuginfo"
 
 # Local iteration: keep only line tables in the top crate and strip debuginfo
