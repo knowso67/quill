@@ -161,6 +161,15 @@ jobs:
           path: ${{ runner.temp }}/launch-smoke
           retention-days: 7
           if-no-files-found: ignore
+      # Resident memory of the idle window (docs/decisions/ci-memory-check.md):
+      # the same fixture the launch smoke just drew, sampled for 10 s and
+      # failed above MEMORY_MAX_RSS_MB, so a change that grows the idle
+      # footprint cannot merge unnoticed.
+      - name: memory smoke (Xvfb + lavapipe)
+        if: github.event_name == 'push'
+        env:
+          MEMORY_MAX_RSS_MB: "400"
+        run: bash scripts/ci-memory-smoke.sh target/debug/quill "$RUNNER_TEMP/memory-smoke"
       # The panic lints (docs/contributing/panic-safety.md) over the UI and
       # the Linux-only code. quill-webview needs WebKitGTK, so it is left out.
       # Clippy's in-tests allowances only see a plain `#[cfg(test)]`.

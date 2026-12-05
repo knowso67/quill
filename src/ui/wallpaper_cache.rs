@@ -42,7 +42,7 @@ const SETTLE: Duration = Duration::from_millis(150);
 /// before the pattern is read again.
 const RETRY_AFTER: Duration = Duration::from_secs(5);
 /// Rendered images kept (a 1200 x 900 area at 2x is about 17 MB).
-const BUDGET_BYTES: usize = 64 << 20;
+const BUDGET_BYTES: usize = 32 << 20;
 /// A turned freeform gradient crossfades in (tdesktop
 /// `kBackgroundFadeDuration`).
 const FADE: Duration = Duration::from_millis(200);

@@ -88,7 +88,7 @@ fn is_panel(chat: i64) -> bool {
 /// players together may hold. Past it a further tile keeps its still until
 /// a running clip stops; with tiles sized to the screen it takes a dozen
 /// or more large clips on screen at once to get there.
-pub(super) const INLINE_DECODE_BUDGET: usize = 64 * 1024 * 1024;
+pub(super) const INLINE_DECODE_BUDGET: usize = 32 * 1024 * 1024;
 
 /// An off-screen player is put to sleep (its decoder and budget freed)
 /// after this long, even when no history pass dropped it.

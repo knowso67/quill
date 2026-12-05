@@ -40,9 +40,9 @@ const TEXTS: usize = 2048;
 const LAID_OUT: Budget = Budget {
     // The old cache held 2,048 layouts of about 55 KB for a long post, up
     // to 113 MB, and kept the newest half when full: 256 to 512 long
-    // posts. This holds about 560 at two layouts each, about 420 after a
+    // posts. This holds about 280 at two layouts each, about 210 after a
     // trim, and bounds posts of any length, which a count does not.
-    bytes: 64 << 20,
+    bytes: 32 << 20,
     // A short text's layout is a few KB: no more of them than the old
     // cache held.
     layouts: 2048,

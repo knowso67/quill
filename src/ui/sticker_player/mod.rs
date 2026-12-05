@@ -49,8 +49,8 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 /// Bytes the engine keeps for stored frames and open sources together.
-/// The three decode-all caches it replaces held up to 176 MB.
-pub(super) const BUDGET: usize = 96 * 1024 * 1024;
+/// The three decode-all caches it replaced held up to 176 MB.
+pub(super) const BUDGET: usize = 48 * 1024 * 1024;
 /// A clip no window has shown for this long closes (its frames and
 /// canvas go).
 const CLOSE_AFTER: Duration = Duration::from_secs(5);

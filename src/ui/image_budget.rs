@@ -75,13 +75,13 @@ struct Budget {
 
 /// Decoded images kept beyond what is on screen while things change.
 const ACTIVE_BUDGET: Budget = Budget {
-    bytes: 48 * 1024 * 1024,
-    entries: 2048,
+    bytes: 24 * 1024 * 1024,
+    entries: 1024,
 };
 /// Decoded images kept beyond what is on screen once idle.
 const IDLE_BUDGET: Budget = Budget {
-    bytes: 8 * 1024 * 1024,
-    entries: 256,
+    bytes: 4 * 1024 * 1024,
+    entries: 128,
 };
 const _: () =
     assert!(IDLE_BUDGET.bytes < ACTIVE_BUDGET.bytes && IDLE_BUDGET.entries < ACTIVE_BUDGET.entries);
